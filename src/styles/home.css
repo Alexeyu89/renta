@@ -1,0 +1,386 @@
+/* Hero */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  padding: 160px var(--gutter) 200px;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero__glow {
+  position: absolute;
+  z-index: -1;
+  width: 60vw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.45;
+  animation: drift 16s ease-in-out infinite alternate;
+}
+
+.hero__glow--sun {
+  top: -28%;
+  right: -14%;
+  background: radial-gradient(circle, rgba(255, 210, 30, 0.6), transparent 65%);
+}
+
+.hero__glow--violet {
+  bottom: -34%;
+  left: -20%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.55), transparent 65%);
+  animation-duration: 22s;
+}
+
+@keyframes drift {
+  to { transform: translate3d(4vw, -3vh, 0) scale(1.1); }
+}
+
+.hero__title {
+  margin: 26px 0 36px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.9rem, 7vw, 7.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.hero__line {
+  display: block;
+}
+
+.hero__bottom {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 34px;
+  max-width: 480px;
+}
+
+.hero__sub {
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  line-height: 1.65;
+  color: var(--silver);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero__stage {
+  position: absolute;
+  right: 4vw;
+  bottom: 165px;
+  width: min(56vw, 820px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero__stage .car-svg {
+  filter: drop-shadow(0 40px 50px rgba(255, 210, 30, 0.22));
+}
+
+.hero__speed {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__speed span {
+  position: absolute;
+  right: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75));
+  opacity: 0;
+  animation: speed 1.8s linear infinite;
+}
+
+@keyframes speed {
+  0% { transform: translateX(0); opacity: 0; }
+  15% { opacity: 0.7; }
+  100% { transform: translateX(-80vw); opacity: 0; }
+}
+
+.hero__road {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 186px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, rgba(255, 210, 30, 0.85) 0 60px, transparent 60px 120px);
+  animation: road 1.4s linear infinite;
+}
+
+@keyframes road {
+  to { background-position: 120px 0; }
+}
+
+.hero > .marquee {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+/* Статистика */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 120px var(--gutter);
+  border-bottom: 1px solid var(--border);
+}
+
+.stats__item {
+  padding: 0 28px;
+  border-left: 1px solid var(--border);
+}
+
+.stats__item:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+.stats__num {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.6rem, 5.4vw, 5.2rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  background: linear-gradient(180deg, #ffffff 30%, #8a90a0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.stats__label {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Как это работает: закреплённая секция с дорогой */
+.how {
+  position: relative;
+  height: 320vh;
+}
+
+.how__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 96px);
+  padding: 0 var(--gutter);
+  overflow: hidden;
+}
+
+.how__text {
+  display: grid;
+  gap: 28px;
+}
+
+.how__steps {
+  display: grid;
+  gap: 26px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.how__step {
+  opacity: 0.22;
+  transform: translateX(-14px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+
+.how__step.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+.how__num {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+
+.how__step h3 {
+  margin-bottom: 10px;
+  font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+}
+
+.how__step p {
+  max-width: 440px;
+  color: var(--silver);
+}
+
+.how__svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.road--base {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 3;
+  stroke-dasharray: 14 18;
+}
+
+.road--trail {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 12px rgba(255, 210, 30, 0.6));
+}
+
+/* Преимущества */
+.perks {
+  padding: 160px var(--gutter) 120px;
+}
+
+.perks__head {
+  display: grid;
+  gap: 22px;
+  margin-bottom: 64px;
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.bento__card {
+  position: relative;
+  min-height: 290px;
+  padding: 36px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 14px;
+  border-radius: 30px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+}
+
+.bento__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 210, 30, 0.16), transparent 70%);
+  transition: opacity 0.5s var(--ease);
+}
+
+.bento__card:hover::before {
+  opacity: 1;
+}
+
+.bento__card--big,
+.bento__card:nth-child(4) {
+  grid-column: span 2;
+}
+
+.bento__icon {
+  position: absolute;
+  top: 36px;
+  left: 36px;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: rgba(255, 210, 30, 0.12);
+  color: var(--accent);
+}
+
+.bento__card h3 {
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+}
+
+.bento__card p {
+  max-width: 420px;
+  color: var(--silver);
+}
+
+/* Призыв */
+.cta {
+  display: grid;
+  justify-items: center;
+  gap: 48px;
+  padding: 120px var(--gutter) 200px;
+  text-align: center;
+}
+
+.cta__title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(4.2rem, 16vw, 16rem);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+
+@media (max-width: 900px) {
+  .how {
+    height: auto;
+  }
+
+  .how__sticky {
+    position: relative;
+    height: auto;
+    grid-template-columns: 1fr;
+    padding-top: 110px;
+    padding-bottom: 110px;
+  }
+
+  .how__step {
+    opacity: 1;
+    transform: none;
+  }
+
+  .bento {
+    grid-template-columns: 1fr;
+  }
+
+  .bento__card--big,
+  .bento__card:nth-child(4) {
+    grid-column: auto;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 48px;
+  }
+
+  .stats__item:nth-child(3) {
+    padding-left: 0;
+    border-left: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    padding-bottom: 280px;
+  }
+
+  .hero__stage {
+    width: 110vw;
+    right: -30vw;
+    bottom: 150px;
+  }
+
+  .hero__road {
+    bottom: 148px;
+  }
+}
