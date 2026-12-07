@@ -14,6 +14,13 @@
 
 </div>
 
+## Демо
+
+- **Сайт:** https://alexeyu89.github.io/renta/
+- **API и Swagger:** https://renta-api-diva.onrender.com/docs
+
+Бэкенд на бесплатном тарифе Render засыпает после 15 минут простоя. Первый запрос после сна может занять около минуты — это нормально.
+
 ![Главная страница](docs/home.png)
 
 ## О проекте
@@ -133,7 +140,25 @@ password: 123456
 
 ## Деплой
 
-Фронтенд рассчитан на Vercel:
+### GitHub Pages — текущий вариант
+
+Сайт уже опубликован: https://alexeyu89.github.io/renta/
+
+Сборка для Pages кладёт файлы в `/renta/` и создаёт `404.html`, чтобы прямые ссылки вроде `/renta/admin` открывались через React Router.
+
+```bash
+# Windows
+npm run build:pages
+npx gh-pages -d dist
+```
+
+Адрес API берётся из `.env.production`:
+
+```env
+VITE_API_URL=https://renta-api-diva.onrender.com
+```
+
+### Vercel — альтернатива
 
 1. Импортировать репозиторий в Vercel.
 2. Build command: `npm run build`, output: `dist`.

@@ -6,9 +6,11 @@ import "./styles/index.css";
 import "./styles/home.css";
 import "./styles/pages.css";
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
+
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={base}>
       <App />
     </BrowserRouter>
   </StrictMode>,
