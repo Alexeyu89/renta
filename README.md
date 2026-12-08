@@ -17,9 +17,9 @@
 ## Демо
 
 - **Сайт:** https://alexeyu89.github.io/renta/
-- **API и Swagger:** https://renta-api-diva.onrender.com/docs
+- **API и Swagger:** https://alexeyu89.alwaysdata.net/docs
 
-Бэкенд на бесплатном тарифе Render засыпает после 15 минут простоя. Первый запрос после сна может занять около минуты — это нормально.
+Бэкенд работает на бесплатном Alwaysdata: SQLite лежит файлом на постоянном диске, поэтому брони не пропадают после перезапуска.
 
 ![Главная страница](docs/home.png)
 
@@ -155,8 +155,15 @@ npx gh-pages -d dist
 Адрес API берётся из `.env.production`:
 
 ```env
-VITE_API_URL=https://renta-api-diva.onrender.com
+VITE_API_URL=https://alexeyu89.alwaysdata.net
 ```
+
+### Бэкенд на Alwaysdata Free
+
+API: https://alexeyu89.alwaysdata.net  
+Swagger: https://alexeyu89.alwaysdata.net/docs
+
+FastAPI запущен через Python WSGI и `a2wsgi`. База `car_database.db` лежит рядом с `main.py` на постоянном диске, поэтому данные переживают перезапуск.
 
 ### Vercel — альтернатива
 
